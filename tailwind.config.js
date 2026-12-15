@@ -8,6 +8,13 @@ export default {
         // with a single restrained deep-green accent.
         paper: '#FBFBF9',
         card: '#FFFFFF',
+        cardSoft: '#F8F9F6', // subtle green-tinted card
+        // Green gradient tokens for the soft gradient background
+        accentGreen: {
+          DEFAULT: 'rgb(var(--kyr-accent) / <alpha-value>)',
+          hover: 'rgb(var(--kyr-accent-hover) / <alpha-value>)',
+          soft: 'rgb(var(--kyr-accent-soft) / <alpha-value>)',
+        },
         ink: '#141414',
         muted: '#5B5F5A',
         faint: '#8A8F89',
@@ -38,9 +45,9 @@ export default {
         content: '640px',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(20,20,20,0.05), 0 1px 3px rgba(20,20,20,0.04)',
-        lift: '0 6px 20px rgba(20,20,20,0.10)',
-        fab: '0 8px 22px rgba(20,20,20,0.18)',
+        card: '0 1px 2px rgba(20,20,20,0.03), 0 1px 2px rgba(20,20,20,0.02)',
+        lift: '0 4px 16px rgba(20,20,20,0.06)',
+        fab: '0 6px 16px rgba(20,20,20,0.12)',
       },
       borderRadius: {
         xl2: '1rem',

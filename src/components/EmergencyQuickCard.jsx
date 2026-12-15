@@ -135,7 +135,7 @@ export default function EmergencyQuickCard({ isOpen, onClose }) {
                     </div>
                     <button
                       onClick={() => window.location.href = `tel:${c.tel.replace(/\s/g, '')}`}
-                      className="tap grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/60 text-muted hover:bg-accent hover:text-white transition-colors"
+                      className="tap grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/60 text-muted hover:bg-accentGreen hover:text-white transition-colors"
                       aria-label={`Call ${c.label}`}
                     >
                       <Phone size={18} strokeWidth={2} />

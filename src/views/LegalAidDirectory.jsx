@@ -80,7 +80,7 @@ export default function LegalAidDirectory() {
                   {org.phone && (
                     <button
                       onClick={() => (window.location.href = `tel:${org.phone.replace(/\s/g, '').replace('+', '')}`)}
-                      className="tap grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/60 text-muted hover:bg-accent hover:text-white transition-colors"
+                      className="tap grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/60 text-muted hover:bg-accentGreen hover:text-white transition-colors"
                       aria-label={`Call ${org.name}`}
                     >
                       <Icon name="Phone" size={18} strokeWidth={2} />
@@ -91,7 +91,7 @@ export default function LegalAidDirectory() {
                       href={`https://${org.website}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="tap grid h-10 w-10 place-items-center rounded-lg border border-line bg-white text-muted hover:bg-accent hover:text-white transition-colors"
+                      className="tap grid h-10 w-10 place-items-center rounded-lg border border-line bg-white text-muted hover:bg-accentGreen hover:text-white transition-colors"
                       aria-label={`Visit ${org.name} website`}
                     >
                       <Icon name="ExternalLink" size={16} strokeWidth={2} />
