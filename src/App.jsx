@@ -11,6 +11,14 @@ import HireMatches from './views/HireMatches.jsx'
 import Support from './views/Support.jsx'
 import SupportThread from './views/SupportThread.jsx'
 import Recordings from './views/Recordings.jsx'
+import LegalAidDirectory from './views/LegalAidDirectory.jsx'
+import ExtortionCalculator from './views/ExtortionCalculator.jsx'
+import ScenarioSimulator from './views/ScenarioSimulator.jsx'
+import BusinessRegistrationView from './views/BusinessRegistrationView.jsx'
+import TenancyRightsView from './views/TenancyRightsView.jsx'
+import EmploymentRightsView from './views/EmploymentRightsView.jsx'
+import ConsumerRightsView from './views/ConsumerRightsView.jsx'
+import PoliceComplaintView from './views/PoliceComplaintView.jsx'
 import About from './views/About.jsx'
 import NotFound from './views/NotFound.jsx'
 
@@ -41,6 +49,14 @@ export default function App() {
         <Route path="support" element={<Support />} />
         <Route path="support/:id" element={<SupportThread />} />
         <Route path="recordings" element={<Recordings />} />
+        <Route path="legal-aid" element={<LegalAidDirectory />} />
+        <Route path="extortion-checker" element={<ExtortionCalculator />} />
+        <Route path="rights-quiz" element={<ScenarioSimulator />} />
+        <Route path="business-registration" element={<BusinessRegistrationView />} />
+        <Route path="tenancy-rights" element={<TenancyRightsView />} />
+        <Route path="employment-rights" element={<EmploymentRightsView />} />
+        <Route path="consumer-rights" element={<ConsumerRightsView />} />
+        <Route path="police-complaint" element={<PoliceComplaintView />} />
         <Route path="about" element={<About />} />
         <Route path="*" element={<NotFound />} />
       </Route>

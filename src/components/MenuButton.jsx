@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Menu, LifeBuoy, Info, Shield, Mic } from 'lucide-react'
+import { Menu, LifeBuoy, Info, Shield, Mic, ShieldAlert, HelpCircle, Users, FileCheck, Building2, Home, Briefcase, ShoppingBag } from 'lucide-react'
 
 const ITEMS = [
   { to: '/recordings', label: 'Recordings', icon: Mic },
   { to: '/support', label: 'Support', icon: LifeBuoy },
+  { to: '/legal-aid', label: 'Legal Aid & Human Rights', icon: Users },
+  { to: '/extortion-checker', label: 'Fine & Extortion Checker', icon: ShieldAlert },
+  { to: '/rights-quiz', label: 'Rights Quiz', icon: HelpCircle },
+  { to: '/business-registration', label: 'Business Registration', icon: Building2 },
+  { to: '/tenancy-rights', label: 'Tenancy & Housing', icon: Home },
+  { to: '/employment-rights', label: 'Employment Rights', icon: Briefcase },
+  { to: '/consumer-rights', label: 'Consumer Rights', icon: ShoppingBag },
+  { to: '/police-complaint', label: 'Police Complaint', icon: FileCheck },
   { to: '/about', label: 'About', icon: Info },
   { to: '/admin', label: 'Admin', icon: Shield },
 ]

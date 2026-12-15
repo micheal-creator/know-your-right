@@ -1,8 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import Icon from './Icon.jsx'
 import PanicButton from './PanicButton.jsx'
 import MenuButton from './MenuButton.jsx'
+import EmergencyQuickCard from './EmergencyQuickCard.jsx'
+import { emergencyContacts, callContact } from '../services/emergencyContacts.js'
 import { cn } from '../lib/format.js'
 
 const LOGO = `${import.meta.env.BASE_URL}icons/icon-192.png`
@@ -71,6 +73,17 @@ function NavItem({ item }) {
 export default function Layout() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  const [emergencyOpen, setEmergencyOpen] = useState(false)
+  const [sosOpen, setSosOpen] = useState(false)
+
+  // Live subscription to assigned emergency contacts.
+  const contacts = emergencyContacts.getSnapshot()
+  const [contactTick, setContactTick] = useState(0)
+  useEffect(() => {
+    const unsub = emergencyContacts.subscribe(() => setContactTick((t) => t + 1))
+    return unsub
+  }, [])
+  const assigned = contacts.filter((c) => c.assigned && c.phone)
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -93,6 +106,73 @@ export default function Layout() {
       </main>
 
       <PanicButton />
+
+      {/* Emergency Quick Card — "Rights on the Spot" */}
+      <EmergencyQuickCard isOpen={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
+
+      {/* SOS Button — below Panic Button, calls assigned family/friends */}
+      <div className="fixed left-4 z-40" style={{ bottom: 'calc(10px + env(safe-area-inset-bottom))' }}>
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setSosOpen((v) => !v)}
+            aria-label={assigned.length > 0 ? 'Call emergency contacts' : 'Emergency contacts (none assigned)'}
+            aria-expanded={sosOpen}
+            className="grid h-14 w-14 place-items-center rounded-full bg-forest text-white shadow-fab ring-1 ring-accent/30 transition-transform active:scale-95"
+          >
+            <span className="text-[12px] font-bold leading-none text-center">SOS</span>
+          </button>
+
+          {sosOpen && assigned.length > 0 && (
+            <div
+              className="absolute left-0 bottom-full mb-2 w-56 rounded-xl2 border border-line bg-card shadow-lift overflow-hidden"
+              role="menu"
+            >
+              {assigned.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    callContact(c.phone)
+                    setSosOpen(false)
+                  }}
+                  className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-ink hover:bg-accent-soft hover:text-accent"
+                >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-semibold truncate">{c.name}</p>
+                    <p className="text-[12px] text-muted capitalize">{c.relation}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {sosOpen && assigned.length === 0 && (
+            <div
+              className="absolute left-0 bottom-full mb-2 w-64 rounded-xl2 border border-line bg-card shadow-lift p-3"
+              role="menu"
+            >
+              <p className="text-sm text-muted text-center">
+                No emergency contacts assigned yet.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSosOpen(false)
+                  window.location.href = '/recordings'
+                }}
+                className="mt-2 btn-outline w-full text-xs"
+              >
+                Set up contacts →
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
 
       <nav
         aria-label="Primary"

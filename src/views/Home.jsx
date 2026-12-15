@@ -12,6 +12,64 @@ import { HIGHLIGHTS } from '../data/highlights.js'
 const LOGO = `${import.meta.env.BASE_URL}icons/icon-192.png`
 const SEARCH_PLACEHOLDER = 'Search the law or your crime  e.g. “Traffic …”'
 
+const EMERGENCY_TOOLS = [
+  {
+    to: '/extortion-checker',
+    label: 'Fine & Extortion Checker',
+    blurb: 'Is that roadside demand legal? Check the official fine instantly.',
+    icon: 'ShieldAlert',
+    accent: true,
+  },
+  {
+    to: '/rights-quiz',
+    label: 'Know Your Rights Quiz',
+    blurb: 'Practise real scenarios so you respond calmly and lawfully.',
+    icon: 'HelpCircle',
+  },
+  {
+    to: '/legal-aid',
+    label: 'Legal Aid & Human Rights',
+    blurb: 'Free help from NHRC, Legal Aid Council, and rights NGOs.',
+    icon: 'Users',
+  },
+  {
+    to: '/recordings',
+    label: 'Evidence Vault',
+    blurb: 'Securely record, timestamp, and store incident audio.',
+    icon: 'Mic',
+  },
+  {
+    to: '/business-registration',
+    label: 'Business Registration (CAC)',
+    blurb: 'Step-by-step guide to registering your business in Nigeria.',
+    icon: 'Building2',
+  },
+  {
+    to: '/tenancy-rights',
+    label: 'Tenancy & Housing Rights',
+    blurb: 'Rent, eviction, deposits, and what makes an eviction unlawful.',
+    icon: 'Home',
+  },
+  {
+    to: '/employment-rights',
+    label: 'Employment & Workplace Rights',
+    blurb: 'Contracts, termination, unpaid wages, and workplace protections.',
+    icon: 'Briefcase',
+  },
+  {
+    to: '/consumer-rights',
+    label: 'Consumer Protection Rights',
+    blurb: 'Refunds, faulty goods, warranties, and where to complain.',
+    icon: 'ShoppingBag',
+  },
+  {
+    to: '/police-complaint',
+    label: 'Report Police Misconduct',
+    blurb: 'File a complaint for extortion, brutality, or rights violations.',
+    icon: 'FileCheck',
+  },
+]
+
 function SearchField({ value, onChange, onSubmit }) {
   return (
     <form role="search" onSubmit={onSubmit} className="relative flex-1">
@@ -166,6 +224,35 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-3">
                 {CATEGORIES.map((cat) => (
                   <CategoryTile key={cat.id} cat={cat} />
+                ))}
+              </div>
+            </section>
+
+            {/* Emergency Quick Tools - high visibility */}
+            <section>
+              <h2 className="mb-3 font-heading text-[20px] font-bold text-ink">Emergency Quick Tools</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {EMERGENCY_TOOLS.map((tool) => (
+                  <Link
+                    key={tool.to}
+                    to={tool.to}
+                    className={
+                      'card relative p-4 transition-all hover:shadow-lift ' +
+                      (tool.accent ? 'border-l-4 border-accent' : 'border-t-2 border-forest')
+                    }
+                  >
+                    <span
+                      className={
+                        'grid h-10 w-10 place-items-center rounded-xl ' +
+                        (tool.accent ? 'bg-accent/10 text-accent' : 'bg-sage/10 text-forest')
+                      }
+                    >
+                      <Icon name={tool.icon} size={22} strokeWidth={2} />
+                    </span>
+                    <p className="mt-2.5 font-heading text-base font-semibold text-ink">{tool.label}</p>
+                    <p className="mt-1 text-[13px] leading-snug text-muted">{tool.blurb}</p>
+                    <Icon name="ChevronRight" size={18} className="absolute right-4 bottom-4 text-faint group-hover:text-forest transition-colors" />
+                  </Link>
                 ))}
               </div>
             </section>

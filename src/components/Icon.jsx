@@ -40,6 +40,21 @@ import {
   ChevronLeft,
   CheckCircle2,
   Settings,
+  Megaphone,
+  ShieldAlert,
+  HelpCircle,
+  FileCheck,
+  Menu,
+  Copy,
+  ExternalLink,
+  Calendar,
+  User,
+  ChevronDown,
+  Mic,
+  Image,
+  CheckCircle,
+  Wifi,
+  Shield,
 } from 'lucide-react'
 
 const MAP = {
@@ -84,6 +99,21 @@ const MAP = {
   ChevronLeft,
   CheckCircle2,
   Settings,
+  Megaphone,
+  ShieldAlert,
+  HelpCircle,
+  FileCheck,
+  Menu,
+  Copy,
+  ExternalLink,
+  Calendar,
+  User,
+  ChevronDown,
+  Mic,
+  Image,
+  CheckCircle,
+  Wifi,
+  Shield,
 }
 
 // Simple line-icon renderer. `name` maps to a lucide icon; everything else is
