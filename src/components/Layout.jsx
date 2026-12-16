@@ -110,9 +110,10 @@ export default function Layout() {
       {/* Emergency Quick Card — "Rights on the Spot" */}
       <EmergencyQuickCard isOpen={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
 
-      {/* SOS Button — below Panic Button, calls assigned family/friends */}
-      <div className="fixed left-4 z-40" style={{ bottom: 'calc(10px + env(safe-area-inset-bottom))' }}>
-        <div className="relative">
+      {/* SOS Button — to the LEFT of Panic Button, same height row, calls assigned family/friends */}
+      <div className="fixed right-4 z-40" style={{ bottom: 'calc(10px + env(safe-area-inset-bottom))' }}>
+        <div className="relative flex items-end gap-3">
+          {/* SOS Button */}
           <button
             type="button"
             onClick={() => setSosOpen((v) => !v)}
@@ -125,7 +126,7 @@ export default function Layout() {
 
           {sosOpen && assigned.length > 0 && (
             <div
-              className="absolute left-0 bottom-full mb-2 w-56 rounded-xl2 border border-line bg-card shadow-lift overflow-hidden"
+              className="absolute right-0 bottom-full mb-2 w-56 rounded-xl2 border border-line bg-card shadow-lift overflow-hidden"
               role="menu"
             >
               {assigned.map((c) => (
@@ -153,7 +154,7 @@ export default function Layout() {
 
           {sosOpen && assigned.length === 0 && (
             <div
-              className="absolute left-0 bottom-full mb-2 w-64 rounded-xl2 border border-line bg-card shadow-lift p-3"
+              className="absolute right-0 bottom-full mb-2 w-64 rounded-xl2 border border-line bg-card shadow-lift p-3"
               role="menu"
             >
               <p className="text-sm text-muted text-center">

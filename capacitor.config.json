@@ -1,0 +1,9 @@
+{
+  "appId": "com.michealcreator.kry",
+  "appName": "Know Your Right",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "cleartextAllowed": true
+  }
+}
